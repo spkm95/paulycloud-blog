@@ -1,0 +1,24 @@
+languageCode = "en"
+languageName = "English"
+weight = 1
+title = "PaulyCloud"
+
+[params]
+  displayName = "EN"
+  isoCode = "en"
+  dateFormat = "January 2, 2006"
+  description = "Intune & Endpoint Management Blog — Tips, tutorials, and deep dives on Microsoft Intune, device management, and enterprise mobility."
+
+  logo = "img/logo.svg"
+  secondaryLogo = "img/logo-dark.svg"
+
+  [params.author]
+    name = "Simon Pauly Kofoed Mose"
+    image = "img/author.jpeg"
+    headline = "Intune & Endpoint Management | Cloud Solutions"
+    bio = "Sharing knowledge on Microsoft Intune, endpoint management, device compliance, and cloud-first IT strategies."
+    links = [
+      { linkedin = "https://www.linkedin.com/in/simon-pauly-kofoed-mose-258485158/" },
+      { github = "https://github.com/spkm95" },
+      { email = "mailto:simon.pauly@paulycloud.com" },
+    ]

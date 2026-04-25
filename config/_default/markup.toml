@@ -1,0 +1,25 @@
+# =============================================================================
+# Markup Configuration
+# =============================================================================
+
+[goldmark]
+  [goldmark.renderer]
+    unsafe = true
+  [goldmark.extensions]
+    [goldmark.extensions.passthrough]
+      enable = true
+      [goldmark.extensions.passthrough.delimiters]
+        block = [["\\[", "\\]"], ["$$", "$$"]]
+        inline = [["\\(", "\\)"], ["$", "$"]]
+
+[highlight]
+  noClasses = false
+  codeFences = true
+  guessSyntax = true
+  lineNos = false
+  style = "dracula"
+
+[tableOfContents]
+  startLevel = 2
+  endLevel = 4
+  ordered = false

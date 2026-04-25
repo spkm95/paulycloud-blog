@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PaulyCloud — Branding Concepts</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #e5e5e5; line-height: 1.6; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  .page-header { text-align: center; padding: 80px 0 40px; border-bottom: 1px solid #222; }
+  .page-header h1 { font-family: 'Space Grotesk', sans-serif; font-size: 3rem; font-weight: 700; background: linear-gradient(135deg, #0ea5e9, #6366f1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+  .page-header p { color: #888; font-size: 1.1rem; }
+
+  /* Section */
+  section { padding: 60px 0; border-bottom: 1px solid #1a1a1a; }
+  section h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 600; margin-bottom: 12px; color: #fff; }
+  section .subtitle { color: #888; margin-bottom: 40px; font-size: 0.95rem; }
+
+  /* Logo Concepts */
+  .logo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .logo-card { background: #111; border: 1px solid #222; border-radius: 16px; padding: 40px 24px; text-align: center; transition: border-color 0.2s; }
+  .logo-card:hover { border-color: #0ea5e9; }
+  .logo-card .label { display: inline-block; background: #1a1a2e; color: #818cf8; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; padding: 4px 10px; border-radius: 999px; margin-bottom: 20px; }
+  .logo-card .logo-preview { margin: 24px 0; }
+  .logo-card .desc { color: #888; font-size: 0.85rem; line-height: 1.5; }
+
+  /* SVG Logos */
+  .logo-svg { display: inline-block; }
+
+  /* Color Palettes */
+  .palette-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .palette-card { background: #111; border: 1px solid #222; border-radius: 16px; overflow: hidden; transition: border-color 0.2s; }
+  .palette-card:hover { border-color: #0ea5e9; }
+  .palette-card .palette-name { padding: 20px 24px 12px; font-weight: 600; font-size: 1rem; }
+  .palette-card .palette-desc { padding: 0 24px 16px; color: #888; font-size: 0.8rem; }
+  .palette-colors { display: flex; height: 80px; }
+  .palette-colors div { flex: 1; position: relative; }
+  .palette-colors div span { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); font-size: 0.6rem; font-family: 'JetBrains Mono', monospace; color: rgba(255,255,255,0.7); text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+  .palette-usage { padding: 16px 24px; }
+  .palette-usage .row { display: flex; justify-content: space-between; font-size: 0.78rem; padding: 4px 0; }
+  .palette-usage .row .key { color: #888; }
+
+  /* Typography */
+  .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .type-card { background: #111; border: 1px solid #222; border-radius: 16px; padding: 32px; }
+  .type-card .font-name { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #0ea5e9; margin-bottom: 16px; }
+  .type-card .sample-heading { font-size: 2rem; font-weight: 700; margin-bottom: 8px; color: #fff; }
+  .type-card .sample-body { color: #aaa; font-size: 0.95rem; }
+  .type-card .sample-code { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #a5f3fc; background: #0a1628; padding: 12px 16px; border-radius: 8px; margin-top: 12px; }
+
+  /* Site Mockups */
+  .mockup-section { display: flex; flex-direction: column; gap: 48px; }
+  .mockup-wrap { background: #111; border: 1px solid #222; border-radius: 16px; overflow: hidden; }
+  .mockup-label { padding: 16px 24px; border-bottom: 1px solid #222; display: flex; align-items: center; gap: 10px; }
+  .mockup-label .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .mockup-label .dot.r { background: #ef4444; }
+  .mockup-label .dot.y { background: #eab308; }
+  .mockup-label .dot.g { background: #22c55e; }
+  .mockup-label span { color: #888; font-size: 0.8rem; margin-left: 8px; font-family: 'JetBrains Mono', monospace; }
+
+  /* Mockup A: Ocean Dark */
+  .mockup-a { background: #0c1222; min-height: 600px; }
+  .mockup-a .nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid #1a2744; }
+  .mockup-a .nav .brand { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.3rem; color: #fff; }
+  .mockup-a .nav .brand .icon { width: 32px; height: 32px; background: linear-gradient(135deg, #0ea5e9, #6366f1); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+  .mockup-a .nav .links { display: flex; gap: 28px; font-size: 0.85rem; color: #94a3b8; }
+  .mockup-a .nav .links a { color: #94a3b8; text-decoration: none; }
+  .mockup-a .nav .links a:hover { color: #fff; }
+  .mockup-a .hero { text-align: center; padding: 80px 40px 40px; }
+  .mockup-a .hero .avatar { width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, #1e3a5f, #0ea5e9); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; color: #fff; border: 3px solid #1e3a5f; }
+  .mockup-a .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700; color: #f1f5f9; margin-bottom: 8px; }
+  .mockup-a .hero .tagline { color: #64748b; font-size: 0.95rem; max-width: 500px; margin: 0 auto 20px; }
+  .mockup-a .hero .socials { display: flex; gap: 12px; justify-content: center; }
+  .mockup-a .hero .socials .soc { width: 36px; height: 36px; border-radius: 50%; background: #1e293b; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 0.7rem; font-weight: 600; }
+  .mockup-a .recent-label { padding: 40px 40px 16px; font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 600; color: #e2e8f0; }
+  .mockup-a .posts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding: 0 40px 40px; }
+  .mockup-a .post-card { background: #111b2e; border: 1px solid #1e293b; border-radius: 12px; padding: 24px; transition: border-color 0.2s; }
+  .mockup-a .post-card:hover { border-color: #0ea5e9; }
+  .mockup-a .post-card .cat { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; color: #38bdf8; font-weight: 600; margin-bottom: 8px; }
+  .mockup-a .post-card h3 { font-size: 0.95rem; font-weight: 600; color: #e2e8f0; margin-bottom: 8px; line-height: 1.4; }
+  .mockup-a .post-card .meta { font-size: 0.75rem; color: #475569; }
+  .mockup-a .post-card .tags { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+  .mockup-a .post-card .tag { font-size: 0.6rem; background: #0c1a3a; color: #38bdf8; padding: 3px 8px; border-radius: 999px; }
+
+  /* Mockup B: Midnight Indigo */
+  .mockup-b { background: #0f0f1a; min-height: 600px; }
+  .mockup-b .nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid #1f1f3a; }
+  .mockup-b .nav .brand { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.3rem; color: #fff; }
+  .mockup-b .nav .brand .icon { width: 32px; height: 32px; background: linear-gradient(135deg, #8b5cf6, #ec4899); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .mockup-b .nav .links { display: flex; gap: 28px; font-size: 0.85rem; color: #7c7c9a; }
+  .mockup-b .hero { text-align: center; padding: 80px 40px 40px; }
+  .mockup-b .hero .avatar { width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, #4c1d95, #7c3aed); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; color: #fff; }
+  .mockup-b .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700; color: #ede9fe; margin-bottom: 8px; }
+  .mockup-b .hero .tagline { color: #6b6b8a; font-size: 0.95rem; max-width: 500px; margin: 0 auto 20px; }
+  .mockup-b .hero .socials { display: flex; gap: 12px; justify-content: center; }
+  .mockup-b .hero .socials .soc { width: 36px; height: 36px; border-radius: 50%; background: #1a1a30; display: flex; align-items: center; justify-content: center; color: #8b8baa; font-size: 0.7rem; font-weight: 600; }
+  .mockup-b .recent-label { padding: 40px 40px 16px; font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 600; color: #e2e0f0; }
+  .mockup-b .posts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding: 0 40px 40px; }
+  .mockup-b .post-card { background: #16162a; border: 1px solid #25254a; border-radius: 12px; padding: 24px; transition: border-color 0.2s; }
+  .mockup-b .post-card:hover { border-color: #8b5cf6; }
+  .mockup-b .post-card .cat { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; color: #a78bfa; font-weight: 600; margin-bottom: 8px; }
+  .mockup-b .post-card h3 { font-size: 0.95rem; font-weight: 600; color: #e2e0f0; margin-bottom: 8px; line-height: 1.4; }
+  .mockup-b .post-card .meta { font-size: 0.75rem; color: #5a5a7a; }
+  .mockup-b .post-card .tags { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+  .mockup-b .post-card .tag { font-size: 0.6rem; background: #1a1040; color: #a78bfa; padding: 3px 8px; border-radius: 999px; }
+
+  /* Mockup C: Clean Teal */
+  .mockup-c { background: #fafbfc; min-height: 600px; }
+  .mockup-c .nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid #e5e7eb; }
+  .mockup-c .nav .brand { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.3rem; color: #111; }
+  .mockup-c .nav .brand .icon { width: 32px; height: 32px; background: linear-gradient(135deg, #0d9488, #0ea5e9); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .mockup-c .nav .links { display: flex; gap: 28px; font-size: 0.85rem; color: #6b7280; }
+  .mockup-c .hero { text-align: center; padding: 80px 40px 40px; }
+  .mockup-c .hero .avatar { width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, #99f6e4, #0d9488); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; color: #fff; }
+  .mockup-c .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700; color: #111827; margin-bottom: 8px; }
+  .mockup-c .hero .tagline { color: #6b7280; font-size: 0.95rem; max-width: 500px; margin: 0 auto 20px; }
+  .mockup-c .hero .socials { display: flex; gap: 12px; justify-content: center; }
+  .mockup-c .hero .socials .soc { width: 36px; height: 36px; border-radius: 50%; background: #f3f4f6; display: flex; align-items: center; justify-content: center; color: #6b7280; font-size: 0.7rem; font-weight: 600; }
+  .mockup-c .recent-label { padding: 40px 40px 16px; font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 600; color: #111827; }
+  .mockup-c .posts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding: 0 40px 40px; }
+  .mockup-c .post-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; transition: border-color 0.2s; }
+  .mockup-c .post-card:hover { border-color: #0d9488; }
+  .mockup-c .post-card .cat { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; color: #0d9488; font-weight: 600; margin-bottom: 8px; }
+  .mockup-c .post-card h3 { font-size: 0.95rem; font-weight: 600; color: #111827; margin-bottom: 8px; line-height: 1.4; }
+  .mockup-c .post-card .meta { font-size: 0.75rem; color: #9ca3af; }
+  .mockup-c .post-card .tags { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+  .mockup-c .post-card .tag { font-size: 0.6rem; background: #f0fdfa; color: #0d9488; padding: 3px 8px; border-radius: 999px; border: 1px solid #ccfbf1; }
+
+  /* Favicon concepts */
+  .favicon-row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 20px; }
+  .fav-item { text-align: center; }
+  .fav-item .fav-label { font-size: 0.7rem; color: #888; margin-top: 8px; }
+
+  /* Recommended badge */
+  .recommended { position: relative; }
+  .recommended::after { content: "★ RECOMMENDED"; position: absolute; top: -12px; right: 16px; background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; padding: 4px 12px; border-radius: 999px; }
+
+  @media (max-width: 768px) {
+    .logo-grid, .palette-grid, .type-grid { grid-template-columns: 1fr; }
+    .mockup-a .posts, .mockup-b .posts, .mockup-c .posts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1>PaulyCloud Branding</h1>
+    <p>Three brand directions for your Intune &amp; Endpoint Management blog</p>
+  </div>
+
+  <!-- ========== LOGO CONCEPTS ========== -->
+  <section>
+    <h2>Logo Concepts</h2>
+    <p class="subtitle">Three logo directions — each pairs a cloud motif with a distinct character.</p>
+    <div class="logo-grid">
+
+      <!-- Logo A: Ocean Tech -->
+      <div class="logo-card recommended">
+        <span class="label">Concept A — Ocean Tech</span>
+        <div class="logo-preview">
+          <svg width="220" height="60" viewBox="0 0 220 60" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gA" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0ea5e9"/>
+                <stop offset="100%" stop-color="#6366f1"/>
+              </linearGradient>
+            </defs>
+            <!-- Cloud icon -->
+            <path d="M12 38c-4.4 0-8-3.6-8-8 0-3.7 2.5-6.8 5.9-7.7C11.2 17.8 15.2 14 20 14c5.5 0 10 4.2 10.4 9.6C33 24.4 35 27 35 30c0 3.9-3.1 7-7 7H12z" fill="url(#gA)" opacity="0.9"/>
+            <!-- Terminal cursor inside cloud -->
+            <rect x="16" y="28" width="8" height="2" rx="1" fill="#fff" opacity="0.9"/>
+            <rect x="26" y="28" width="3" height="2" rx="1" fill="#fff" opacity="0.5">
+              <animate attributeName="opacity" values="0.5;1;0.5" dur="1.2s" repeatCount="indefinite"/>
+            </rect>
+            <!-- Text -->
+            <text x="44" y="36" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="22" fill="#ffffff">Pauly</text>
+            <text x="118" y="36" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="22" fill="url(#gA)">Cloud</text>
+          </svg>
+        </div>
+        <p class="desc">Clean gradient cloud with a terminal cursor — signals both cloud technology and hands-on technical work. Professional yet approachable.</p>
+      </div>
+
+      <!-- Logo B: Midnight Glyph -->
+      <div class="logo-card">
+        <span class="label">Concept B — Midnight Glyph</span>
+        <div class="logo-preview">
+          <svg width="220" height="60" viewBox="0 0 220 60" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gB" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8b5cf6"/>
+                <stop offset="100%" stop-color="#ec4899"/>
+              </linearGradient>
+            </defs>
+            <!-- Hexagonal shield -->
+            <path d="M20 8 L34 16 L34 32 L20 40 L6 32 L6 16 Z" fill="none" stroke="url(#gB)" stroke-width="2"/>
+            <!-- PC monogram -->
+            <text x="12.5" y="29" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="14" fill="url(#gB)">PC</text>
+            <!-- Text -->
+            <text x="44" y="36" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="22" fill="#ffffff">Pauly</text>
+            <text x="118" y="36" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="22" fill="url(#gB)">Cloud</text>
+          </svg>
+        </div>
+        <p class="desc">Hexagonal shield with "PC" monogram — evokes security and endpoint protection. Bold gradient gives it an edgy, modern feel.</p>
+      </div>
+
+      <!-- Logo C: Minimal Signal -->
+      <div class="logo-card">
+        <span class="label">Concept C — Minimal Signal</span>
+        <div class="logo-preview">
+          <svg width="220" height="60" viewBox="0 0 220 60" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gC" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0d9488"/>
+                <stop offset="100%" stop-color="#0ea5e9"/>
+              </linearGradient>
+            </defs>
+            <!-- Stacked lines (representing device/endpoint) -->
+            <rect x="8" y="18" width="24" height="3" rx="1.5" fill="url(#gC)" opacity="0.4"/>
+            <rect x="8" y="24" width="24" height="3" rx="1.5" fill="url(#gC)" opacity="0.65"/>
+            <rect x="8" y="30" width="24" height="3" rx="1.5" fill="url(#gC)" opacity="0.9"/>
+            <!-- Upward arrow / cloud upload -->
+            <path d="M20 16 L16 22 L18 22 L18 34 L22 34 L22 22 L24 22 Z" fill="url(#gC)"/>
+            <!-- Text -->
+            <text x="44" y="36" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="22" fill="#111827">Pauly</text>
+            <text x="118" y="36" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="22" fill="url(#gC)">Cloud</text>
+          </svg>
+        </div>
+        <p class="desc">Layered lines with an upload arrow — represents device management and cloud sync. Clean and minimal, perfect for a light theme.</p>
+      </div>
+    </div>
+
+    <!-- Favicon Concepts -->
+    <div style="margin-top: 40px;">
+      <h3 style="font-size: 1rem; color: #aaa; margin-bottom: 16px;">Favicon / App Icon Concepts</h3>
+      <div class="favicon-row">
+        <div class="fav-item">
+          <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <rect width="48" height="48" rx="10" fill="url(#gA)"/>
+            <path d="M14 30c-3 0-5.5-2.5-5.5-5.5 0-2.5 1.7-4.6 4-5.3C13.5 15.5 16.3 13 20 13c3.8 0 6.8 2.9 7.1 6.6C29 20 31 22 31 24.5c0 2.7-2.2 4.8-4.8 4.8H14z" fill="rgba(255,255,255,0.9)"/>
+            <rect x="16" y="27" width="6" height="1.5" rx="0.75" fill="#0ea5e9"/>
+            <rect x="24" y="27" width="2" height="1.5" rx="0.75" fill="#6366f1"/>
+          </svg>
+          <div class="fav-label">Ocean Tech</div>
+        </div>
+        <div class="fav-item">
+          <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <rect width="48" height="48" rx="10" fill="#0f0f1a"/>
+            <path d="M24 8 L38 16 L38 32 L24 40 L10 32 L10 16 Z" fill="none" stroke="url(#gB)" stroke-width="2"/>
+            <text x="17" y="29" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="13" fill="url(#gB)">PC</text>
+          </svg>
+          <div class="fav-label">Midnight Glyph</div>
+        </div>
+        <div class="fav-item">
+          <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <rect width="48" height="48" rx="10" fill="#f0fdfa"/>
+            <rect x="14" y="18" width="20" height="2.5" rx="1.25" fill="#0d9488" opacity="0.4"/>
+            <rect x="14" y="23" width="20" height="2.5" rx="1.25" fill="#0d9488" opacity="0.65"/>
+            <rect x="14" y="28" width="20" height="2.5" rx="1.25" fill="#0d9488" opacity="0.9"/>
+            <path d="M24 14 L20 20 L22.5 20 L22.5 32 L25.5 32 L25.5 20 L28 20 Z" fill="#0d9488"/>
+          </svg>
+          <div class="fav-label">Minimal Signal</div>
+        </div>
+        <div class="fav-item">
+          <svg width="32" height="32" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <rect width="48" height="48" rx="10" fill="url(#gA)"/>
+            <path d="M14 30c-3 0-5.5-2.5-5.5-5.5 0-2.5 1.7-4.6 4-5.3C13.5 15.5 16.3 13 20 13c3.8 0 6.8 2.9 7.1 6.6C29 20 31 22 31 24.5c0 2.7-2.2 4.8-4.8 4.8H14z" fill="rgba(255,255,255,0.9)"/>
+            <rect x="16" y="27" width="6" height="1.5" rx="0.75" fill="#0ea5e9"/>
+          </svg>
+          <div class="fav-label">16px favicon</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COLOR PALETTES ========== -->
+  <section>
+    <h2>Color Palettes</h2>
+    <p class="subtitle">Three palettes that match the logo concepts. Each works in dark and light mode.</p>
+    <div class="palette-grid">
+
+      <!-- Palette A: Ocean -->
+      <div class="palette-card recommended">
+        <div class="palette-colors">
+          <div style="background: #0c1222;"><span>#0c1222</span></div>
+          <div style="background: #0ea5e9;"><span>#0ea5e9</span></div>
+          <div style="background: #38bdf8;"><span>#38bdf8</span></div>
+          <div style="background: #6366f1;"><span>#6366f1</span></div>
+          <div style="background: #f1f5f9;"><span>#f1f5f9</span></div>
+        </div>
+        <div class="palette-name">Ocean Tech</div>
+        <div class="palette-desc">Deep navy base with sky blue accents. Professional, Microsoft-adjacent palette.</div>
+        <div class="palette-usage">
+          <div class="row"><span class="key">Background</span><span>#0c1222</span></div>
+          <div class="row"><span class="key">Primary</span><span>#0ea5e9</span></div>
+          <div class="row"><span class="key">Accent</span><span>#6366f1</span></div>
+          <div class="row"><span class="key">Text</span><span>#f1f5f9</span></div>
+          <div class="row"><span class="key">Blowfish scheme</span><span>ocean</span></div>
+        </div>
+      </div>
+
+      <!-- Palette B: Midnight -->
+      <div class="palette-card">
+        <div class="palette-colors">
+          <div style="background: #0f0f1a;"><span>#0f0f1a</span></div>
+          <div style="background: #8b5cf6;"><span>#8b5cf6</span></div>
+          <div style="background: #a78bfa;"><span>#a78bfa</span></div>
+          <div style="background: #ec4899;"><span>#ec4899</span></div>
+          <div style="background: #ede9fe;"><span>#ede9fe</span></div>
+        </div>
+        <div class="palette-name">Midnight Indigo</div>
+        <div class="palette-desc">Deep purple base with violet and pink accents. Bold, distinctive, security-focused feel.</div>
+        <div class="palette-usage">
+          <div class="row"><span class="key">Background</span><span>#0f0f1a</span></div>
+          <div class="row"><span class="key">Primary</span><span>#8b5cf6</span></div>
+          <div class="row"><span class="key">Accent</span><span>#ec4899</span></div>
+          <div class="row"><span class="key">Text</span><span>#ede9fe</span></div>
+          <div class="row"><span class="key">Blowfish scheme</span><span>neon</span></div>
+        </div>
+      </div>
+
+      <!-- Palette C: Teal -->
+      <div class="palette-card">
+        <div class="palette-colors">
+          <div style="background: #fafbfc;"><span>#fafbfc</span></div>
+          <div style="background: #0d9488;"><span>#0d9488</span></div>
+          <div style="background: #14b8a6;"><span>#14b8a6</span></div>
+          <div style="background: #0ea5e9;"><span>#0ea5e9</span></div>
+          <div style="background: #111827;"><span>#111827</span></div>
+        </div>
+        <div class="palette-name">Clean Teal</div>
+        <div class="palette-desc">Light base with teal accents. Fresh, clean, approachable. Great readability in light mode.</div>
+        <div class="palette-usage">
+          <div class="row"><span class="key">Background</span><span>#fafbfc</span></div>
+          <div class="row"><span class="key">Primary</span><span>#0d9488</span></div>
+          <div class="row"><span class="key">Accent</span><span>#0ea5e9</span></div>
+          <div class="row"><span class="key">Text</span><span>#111827</span></div>
+          <div class="row"><span class="key">Blowfish scheme</span><span>congo</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TYPOGRAPHY ========== -->
+  <section>
+    <h2>Typography</h2>
+    <p class="subtitle">Recommended font pairing for all three directions.</p>
+    <div class="type-grid">
+      <div class="type-card">
+        <div class="font-name">Headings — Space Grotesk</div>
+        <div class="sample-heading" style="font-family: 'Space Grotesk', sans-serif;">Getting Started with Intune</div>
+        <div class="sample-body">Bold, geometric, modern. Perfect for technical content headings with strong presence.</div>
+      </div>
+      <div class="type-card">
+        <div class="font-name">Body — Inter</div>
+        <div class="sample-body" style="font-family: 'Inter', sans-serif; font-size: 1rem; color: #ddd;">Microsoft Intune is a cloud-based endpoint management solution that enables organizations to manage devices, apps, and security policies from a single console.</div>
+        <div class="sample-code">Get-MgDeviceManagementManagedDevice -Filter "complianceState eq 'noncompliant'"</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SITE MOCKUPS ========== -->
+  <section>
+    <h2>Site Mockups</h2>
+    <p class="subtitle">How each brand direction looks as a full homepage layout.</p>
+    <div class="mockup-section">
+
+      <!-- Mockup A: Ocean Tech -->
+      <div class="mockup-wrap recommended">
+        <div class="mockup-label">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span>paulycloud.com — Ocean Tech (Recommended)</span>
+        </div>
+        <div class="mockup-a">
+          <div class="nav">
+            <div class="brand">
+              <div class="icon">
+                <svg width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M14 32c-4 0-7-3-7-7 0-3 2-5.5 5-6.5C13 14 17 10 22 10c5 0 9 3.5 9.5 8C34 19 37 22 37 25.5c0 3.5-2.8 6.5-6.5 6.5H14z" fill="rgba(255,255,255,0.95)"/>
+                </svg>
+              </div>
+              PaulyCloud
+            </div>
+            <div class="links">
+              <a href="#">Blog</a>
+              <a href="#">Categories</a>
+              <a href="#">Tags</a>
+              <a href="#">About</a>
+              <a href="#">🔍</a>
+            </div>
+          </div>
+          <div class="hero">
+            <div class="avatar">SP</div>
+            <h1>Simon Pauly Kofoed-Mose</h1>
+            <div class="tagline">Intune & Endpoint Management | Cloud Solutions — Sharing tips, tutorials, and deep dives on Microsoft Intune and modern device management.</div>
+            <div class="socials">
+              <div class="soc">in</div>
+              <div class="soc">GH</div>
+              <div class="soc">✉</div>
+            </div>
+          </div>
+          <div class="recent-label">Recent Posts</div>
+          <div class="posts">
+            <div class="post-card">
+              <div class="cat">Intune Tips</div>
+              <h3>Intune Tips: 10 Essential Tips Every Endpoint Admin Should Know</h3>
+              <div class="meta">Apr 24, 2026 · 8 min read</div>
+              <div class="tags">
+                <span class="tag">intune</span>
+                <span class="tag">tips</span>
+                <span class="tag">powershell</span>
+                <span class="tag">best-practices</span>
+              </div>
+            </div>
+            <div class="post-card">
+              <div class="cat">Getting Started</div>
+              <h3>Getting Started with Microsoft Intune: A Complete Overview</h3>
+              <div class="meta">Apr 24, 2026 · 6 min read</div>
+              <div class="tags">
+                <span class="tag">intune</span>
+                <span class="tag">endpoint-management</span>
+                <span class="tag">mdm</span>
+              </div>
+            </div>
+            <div class="post-card">
+              <div class="cat">Automation</div>
+              <h3>Automating Intune with PowerShell and Microsoft Graph</h3>
+              <div class="meta">Coming soon</div>
+              <div class="tags">
+                <span class="tag">powershell</span>
+                <span class="tag">graph-api</span>
+                <span class="tag">automation</span>
+              </div>
+            </div>
+            <div class="post-card">
+              <div class="cat">Security</div>
+              <h3>Implementing Security Baselines in Microsoft Intune</h3>
+              <div class="meta">Coming soon</div>
+              <div class="tags">
+                <span class="tag">security</span>
+                <span class="tag">baselines</span>
+                <span class="tag">hardening</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mockup B: Midnight Indigo -->
+      <div class="mockup-wrap">
+        <div class="mockup-label">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span>paulycloud.com — Midnight Indigo</span>
+        </div>
+        <div class="mockup-b">
+          <div class="nav">
+            <div class="brand">
+              <div class="icon">
+                <svg width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 8 L38 16 L38 32 L24 40 L10 32 L10 16 Z" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
+                  <text x="17" y="29" font-family="sans-serif" font-weight="800" font-size="12" fill="rgba(255,255,255,0.9)">PC</text>
+                </svg>
+              </div>
+              PaulyCloud
+            </div>
+            <div class="links">Blog &nbsp;&nbsp; Categories &nbsp;&nbsp; Tags &nbsp;&nbsp; About &nbsp;&nbsp; 🔍</div>
+          </div>
+          <div class="hero">
+            <div class="avatar">SP</div>
+            <h1>Simon Pauly Kofoed-Mose</h1>
+            <div class="tagline">Intune & Endpoint Management | Cloud Solutions — Sharing tips, tutorials, and deep dives on Microsoft Intune and modern device management.</div>
+            <div class="socials">
+              <div class="soc">in</div>
+              <div class="soc">GH</div>
+              <div class="soc">✉</div>
+            </div>
+          </div>
+          <div class="recent-label">Recent Posts</div>
+          <div class="posts">
+            <div class="post-card">
+              <div class="cat">Intune Tips</div>
+              <h3>Intune Tips: 10 Essential Tips Every Endpoint Admin Should Know</h3>
+              <div class="meta">Apr 24, 2026 · 8 min read</div>
+              <div class="tags">
+                <span class="tag">intune</span>
+                <span class="tag">tips</span>
+                <span class="tag">powershell</span>
+              </div>
+            </div>
+            <div class="post-card">
+              <div class="cat">Getting Started</div>
+              <h3>Getting Started with Microsoft Intune: A Complete Overview</h3>
+              <div class="meta">Apr 24, 2026 · 6 min read</div>
+              <div class="tags">
+                <span class="tag">intune</span>
+                <span class="tag">mdm</span>
+                <span class="tag">overview</span>
+              </div>
+            </div>
+            <div class="post-card">
+              <div class="cat">Automation</div>
+              <h3>Automating Intune with PowerShell and Microsoft Graph</h3>
+              <div class="meta">Coming soon</div>
+              <div class="tags">
+                <span class="tag">powershell</span>
+                <span class="tag">graph-api</span>
+              </div>
+            </div>
+            <div class="post-card">
+              <div class="cat">Security</div>
+              <h3>Implementing Security Baselines in Microsoft Intune</h3>
+              <div class="meta">Coming soon</div>
+              <div class="tags">
+                <span class="tag">security</span>
+                <span class="tag">baselines</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mockup C: Clean Teal -->
+      <div class="mockup-wrap">
+        <div class="mockup-label">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span>paulycloud.com — Clean Teal (Light Mode)</span>
+        </div>
+        <div class="mockup-c">
+          <div class="nav">
+            <div class="brand">
+              <div class="icon">
+                <svg width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M14 32c-4 0-7-3-7-7 0-3 2-5.5 5-6.5C13 14 17 10 22 10c5 0 9 3.5 9.5 8C34 19 37 22 37 25.5c0 3.5-2.8 6.5-6.5 6.5H14z" fill="rgba(13,148,136,0.9)"/>
+                </svg>
+              </div>
+              PaulyCloud
+            </div>
+            <div class="links">Blog &nbsp;&nbsp; Categories &nbsp;&nbsp; Tags &nbsp;&nbsp; About &nbsp;&nbsp; 🔍</div>
+          </div>
+          <div class="hero">
+            <div class="avatar">SP</div>
+            <h1>Simon Pauly Kofoed-Mose</h1>
+            <div class="tagline">Intune & Endpoint Management | Cloud Solutions — Sharing tips, tutorials, and deep dives on Microsoft Intune and modern device management.</div>
+            <div class="socials">
+              <div class="soc">in</div>
+              <div class="soc">GH</div>
+              <div class="soc">✉</div>
+            </div>
+          </div>
+          <div class="recent-label">Recent Posts</div>
+          <div class="posts">
+            <div class="post-card">
+              <div class="cat">Intune Tips</div>
+              <h3>Intune Tips: 10 Essential Tips Every Endpoint Admin Should Know</h3>
+              <div class="meta">Apr 24, 2026 · 8 min read</div>
+              <div class="tags">
+                <span class="tag">intune</span>
+                <span class="tag">tips</span>
+                <span class="tag">powershell</span>
+                <span class="tag">best-practices</span>
+              </div>
+            </div>
+            <div class="post-card">
+              <div class="cat">Getting Started</div>
+              <h3>Getting Started with Microsoft Intune: A Complete Overview</h3>
+              <div class="meta">Apr 24, 2026 · 6 min read</div>
+              <div class="tags">
+                <span class="tag">intune</span>
+                <span class="tag">endpoint-management</span>
+                <span class="tag">mdm</span>
+              </div>
+            </div>
+            <div class="post-card">
+              <div class="cat">Automation</div>
+              <h3>Automating Intune with PowerShell and Microsoft Graph</h3>
+              <div class="meta">Coming soon</div>
+              <div class="tags">
+                <span class="tag">powershell</span>
+                <span class="tag">graph-api</span>
+                <span class="tag">automation</span>
+              </div>
+            </div>
+            <div class="post-card">
+              <div class="cat">Security</div>
+              <h3>Implementing Security Baselines in Microsoft Intune</h3>
+              <div class="meta">Coming soon</div>
+              <div class="tags">
+                <span class="tag">security</span>
+                <span class="tag">baselines</span>
+                <span class="tag">hardening</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== SUMMARY ========== -->
+  <section style="border-bottom: none; padding-bottom: 80px;">
+    <h2>Summary &amp; Recommendation</h2>
+    <p class="subtitle">Pick a direction, or mix and match elements you like.</p>
+    <div style="background: #111; border: 1px solid #222; border-radius: 16px; padding: 32px; margin-top: 20px;">
+      <table style="width:100%; border-collapse: collapse; font-size: 0.85rem;">
+        <thead>
+          <tr style="text-align:left; border-bottom: 1px solid #333;">
+            <th style="padding: 10px 12px; color: #888;">Aspect</th>
+            <th style="padding: 10px 12px; color: #0ea5e9;">A: Ocean Tech ★</th>
+            <th style="padding: 10px 12px; color: #8b5cf6;">B: Midnight Indigo</th>
+            <th style="padding: 10px 12px; color: #0d9488;">C: Clean Teal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid #1a1a1a;">
+            <td style="padding: 10px 12px; color: #888;">Vibe</td>
+            <td style="padding: 10px 12px;">Professional, technical</td>
+            <td style="padding: 10px 12px;">Bold, cybersecurity</td>
+            <td style="padding: 10px 12px;">Clean, approachable</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #1a1a1a;">
+            <td style="padding: 10px 12px; color: #888;">Default mode</td>
+            <td style="padding: 10px 12px;">Dark</td>
+            <td style="padding: 10px 12px;">Dark</td>
+            <td style="padding: 10px 12px;">Light</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #1a1a1a;">
+            <td style="padding: 10px 12px; color: #888;">Blowfish scheme</td>
+            <td style="padding: 10px 12px;">ocean</td>
+            <td style="padding: 10px 12px;">neon</td>
+            <td style="padding: 10px 12px;">congo</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #1a1a1a;">
+            <td style="padding: 10px 12px; color: #888;">Best for</td>
+            <td style="padding: 10px 12px;">IT pros, Microsoft ecosystem</td>
+            <td style="padding: 10px 12px;">Standing out, security focus</td>
+            <td style="padding: 10px 12px;">Readability, light-mode fans</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px 12px; color: #888;">Verdict</td>
+            <td style="padding: 10px 12px; color: #0ea5e9; font-weight: 600;">★ Recommended — aligns with your ocean scheme and Microsoft/Intune audience</td>
+            <td style="padding: 10px 12px;">Great alternative if you want something bolder</td>
+            <td style="padding: 10px 12px;">Best if you prefer a light default</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

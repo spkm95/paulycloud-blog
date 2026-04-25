@@ -1,0 +1,8 @@
+/* Custom styles for PaulyCloud */
+
+/* Make the header logo larger */
+header a img {
+  max-h: none;
+  height: 2.5rem !important;
+  width: auto !important;
+}

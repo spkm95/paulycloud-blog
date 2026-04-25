@@ -1,0 +1,30 @@
+# =============================================================================
+# Navigation Menus
+# =============================================================================
+
+# -- Main Menu (Header) -------------------------------------------------------
+[[main]]
+  name = "Blog"
+  pageRef = "posts"
+  weight = 10
+
+[[main]]
+  name = "About"
+  pageRef = "about"
+  weight = 20
+
+[[main]]
+  name = "Privacy"
+  pageRef = "privacy"
+  weight = 30
+
+# -- Footer Menu ---------------------------------------------------------------
+[[footer]]
+  name = "Privacy"
+  url = "/privacy"
+  weight = 10
+
+[[footer]]
+  name = "Contact"
+  url = "/contact"
+  weight = 20

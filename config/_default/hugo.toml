@@ -1,0 +1,43 @@
+baseURL = "https://paulycloud.com/"
+languageCode = "en"
+title = "PaulyCloud"
+
+# Hugo Module - Blowfish Theme
+[module]
+  [[module.imports]]
+    path = "github.com/nunocoracao/blowfish/v2"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[sitemap]
+  changefreq = "weekly"
+  priority = 0.5
+
+[related]
+  includeNewer = true
+  threshold = 80
+  toLower = true
+  [[related.indices]]
+    applyFilter = true
+    cardinalityThreshold = 0
+    name = "tags"
+    pattern = ""
+    toLower = true
+    type = "basic"
+    weight = 100
+  [[related.indices]]
+    applyFilter = true
+    cardinalityThreshold = 0
+    name = "categories"
+    pattern = ""
+    toLower = true
+    type = "basic"
+    weight = 80
