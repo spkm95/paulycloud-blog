@@ -14,9 +14,14 @@
   weight = 20
 
 [[main]]
-  name = "Privacy"
-  pageRef = "privacy"
+  name = "Contact"
+  pageRef = "contact"
   weight = 30
+
+[[main]]
+  name = "Tags"
+  pageRef = "tags"
+  weight = 40
 
 # -- Footer Menu ---------------------------------------------------------------
 [[footer]]

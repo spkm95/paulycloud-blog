@@ -6,7 +6,7 @@ title = "PaulyCloud"
 [params]
   displayName = "EN"
   isoCode = "en"
-  dateFormat = "January 2, 2006"
+  dateFormat = "2 January 2006"
   description = "Intune & Endpoint Management Blog — Tips, tutorials, and deep dives on Microsoft Intune, device management, and enterprise mobility."
 
   logo = "img/logo.svg"

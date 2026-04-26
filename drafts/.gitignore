@@ -1,0 +1,4 @@
+# Keep source files and processed originals local
+processed/
+inbox/*
+!inbox/.gitkeep

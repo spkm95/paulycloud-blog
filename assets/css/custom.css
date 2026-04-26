@@ -1,8 +1,21 @@
 /* Custom styles for PaulyCloud */
 
-/* Make the header logo larger */
-header a img {
-  max-h: none;
-  height: 2.5rem !important;
-  width: auto !important;
+/* Scale the header logo */
+.logo img,
+.logo svg {
+  max-height: none;
+  height: 2.5rem;
+  width: auto;
+}
+
+/* Hide the site title text next to logo (backup for disableTextInHeader) */
+.main-menu > a.text-base {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .logo img,
+  .logo svg {
+    height: 2rem;
+  }
 }

@@ -11,11 +11,11 @@ heroStyle: "big"
 
 It is essential for some organizations to support BYOD for the iOS and Android platforms.
 
-This is most easily done while protecting data by utilizing **Mobile Application Management (MAM)**, **App Protection Policies (APP)** and **Conditional Access policies** to enforce it.
+This is most easily done while protecting data by utilizing **Mobile Application Management (MAM)**, **App Protection Policies (APP)**, and **Conditional Access policies** to enforce it.
 
-Along with this we are all in the eternal search for features, which provides more security and a better user experience along the way. Such unicorn features are rare and far between, as more security usually means impacting the end-user experience in some way.
+Along with this, we are all in the eternal search for features which provide more security and a better user experience along the way. Such unicorn features are few and far between, as more security usually means impacting the end-user experience in some way.
 
-But one of such features is the ability to use **Passkeys** for iOS and Android devices in the **Microsoft Authenticator**. A device-bound passkey which greatly enhances security, and makes the login experience more smooth and even lessens the use of passwords.
+But one such feature is the ability to use **passkeys** for iOS and Android devices in the **Microsoft Authenticator** — a device-bound passkey that greatly enhances security, makes the login experience smoother, and reduces the need for passwords.
 
 **But there is an issue.**
 
@@ -25,32 +25,32 @@ The current registration flow for the Passkey is as follows:
 
 1. Open the Authenticator app and setup your account
 2. Create a Passkey
-3. Authenticate towards Entra
+3. Authenticate towards Microsoft Entra ID
 4. Start utilizing your Passkey 🎉
 
 > 📖 [Register passkeys in Authenticator on Android or iOS devices](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-register-passkey-authenticator)
 
-But the authentication requires a login from the Authenticator. A login from an app, which can **never** be protected by an App Protection Policy, as it is the app, which brokers the app-based conditional access policies (on iOS).
+But the authentication requires a login from the Authenticator — an app that can **never** be protected by an App Protection Policy, as it brokers the app-based Conditional Access policies on both iOS and Android.
 
-> 📖 [Use app-based Conditional Access policies with Intune](https://learn.microsoft.com/en-us/mem/intune/protect/app-based-conditional-access-intune)
+> 📖 [Use app-based Conditional Access policies with Intune](https://learn.microsoft.com/en-us/intune/device-security/conditional-access-integration/app-based-policies)
 
 This has the unfortunate result of **blocking the device from registering the Passkey**.
 
-![Passkey registration blocked](img1.png)
+![Screenshot showing passkey registration blocked by Conditional Access App Protection Policy in Microsoft Authenticator on a BYOD device](img1.png)
 
 ## The Obvious Solution
 
-The obvious solution to this, would be to exclude the Microsoft Authenticator App from the conditional access policy on iOS and Android devices, but...
+The obvious solution to this would be to exclude the Microsoft Authenticator App from the Conditional Access policy on iOS and Android devices, but...
 
-**First-party apps cannot be excluded from conditional access policies.**
+**First-party apps cannot be individually excluded when targeting "All cloud apps" in a Conditional Access policy.**
 
-![First-party apps exclusion](img2.png)
+![Screenshot of the Entra admin center showing that first-party Microsoft apps cannot be excluded from Conditional Access policy targets](img2.png)
 
 ## Is There a Workaround?
 
 Is there a way to exclude the application anyway?
 
-Yes, there is. But... It requires the device to be **managed**. Then you would be able to use the device filters to exclude the application. But that makes the whole point of BYOD void.
+Yes, there is. But... it requires the device to be **managed**. Then you would be able to use the device filters to exclude the application. But that makes the whole point of BYOD void.
 
 ## Conclusion
 
@@ -70,4 +70,4 @@ If I myself stumble upon a solution or something happens which allows for the ex
 
 ---
 
-**Update 27/5 2025:** Have a look at this article by Microsoft, linked on my original post by Rojan Koc: [Users who can't register passkeys because of Conditional Access grant controls](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-support-authenticator-passkey#users-who-cant-register-passkeys-because-of-require-approved-client-app-or-require-app-protection-policy-conditional-access-grant-controls)
+**Update 27 May 2025:** Have a look at this article by Microsoft, linked in the comments of my original post by Rojan Koc: [Users who can't register passkeys because of Conditional Access grant controls](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-support-authenticator-passkey#users-who-cant-register-passkeys-because-of-require-approved-client-app-or-require-app-protection-policy-conditional-access-grant-controls)

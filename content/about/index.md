@@ -14,14 +14,14 @@ PaulyCloud is a blog dedicated to **Microsoft Intune** and **endpoint management
 
 ### What You'll Find Here
 
-- **Device Compliance** — Configuring and troubleshooting compliance policies
-- **App Deployment** — Deploying Win32 apps, LOB apps, Microsoft Store apps, and more
-- **Configuration Profiles** — Settings catalog, templates, and custom OMA-URI
-- **Security Baselines** — Hardening endpoints with Microsoft's recommended security settings
-- **Windows Autopilot** — Zero-touch deployment and provisioning
-- **Scripting & Automation** — PowerShell scripts, remediation scripts, and Graph API
-- **Conditional Access** — Integrating Intune with Entra ID Conditional Access policies
-- **Troubleshooting** — Diagnosing and resolving common Intune issues
+- **Configuration Profiles** — Settings catalog, templates, and custom OMA-URI to manage endpoints the right way
+- **Scripting & Automation** — PowerShell scripts, remediation scripts, and Graph API to take the manual work out of endpoint management
+- **Windows Autopilot & Device Preparation** — Zero-touch deployment, provisioning profiles, and modern device onboarding at scale
+- **Security Baselines** — Hardening endpoints with Microsoft's recommended settings and beyond
+- **Conditional Access** — Integrating Intune with Entra ID to enforce the right access controls at the right time
+- **Device Compliance** — Configuring and troubleshooting compliance policies that feed into your security posture
+- **App Deployment** — Win32 apps, LOB apps, Microsoft Store apps, and everything in between
+- **Troubleshooting** — Diagnosing and resolving the Intune issues you'll inevitably run into
 
 ### Connect
 
