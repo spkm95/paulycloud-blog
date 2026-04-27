@@ -19,3 +19,57 @@
     height: 2rem;
   }
 }
+
+/* Collapsible code blocks */
+details {
+  margin: 1.5rem 0;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.dark details {
+  border-color: var(--color-neutral-700);
+}
+
+details > summary {
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: var(--color-neutral-100);
+  user-select: none;
+  list-style: revert;
+}
+
+.dark details > summary {
+  background: var(--color-neutral-800);
+}
+
+details > summary:hover {
+  background: var(--color-neutral-200);
+}
+
+.dark details > summary:hover {
+  background: var(--color-neutral-700);
+}
+
+details[open] > summary {
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+.dark details[open] > summary {
+  border-bottom-color: var(--color-neutral-700);
+}
+
+/* Scrollable code blocks inside details */
+details .highlight {
+  margin: 0;
+  border-radius: 0;
+}
+
+details .highlight pre {
+  max-height: 25rem;
+  overflow-y: auto;
+  margin: 0;
+}
