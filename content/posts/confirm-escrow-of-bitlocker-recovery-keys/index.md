@@ -26,7 +26,11 @@ I will not delve further into that here other than to provide links for further 
 
 > 📖 [Windows Secure Boot Certificate Expiration 2026 — Mindcore Blog](https://blog.mindcore.dk/2026/02/windows-secure-boot-certificate-expiration-2026/)
 
-I will however touch upon a very specific part of your preparations towards this deployment to make sure it is smooth.
+I will however touch upon a very specific part of your preparations towards this deployment to make sure it is smooth — one that has only become more important as of recently with the April update [KB5083769](https://support.microsoft.com/en-gb/topic/april-14-2026-kb5083769-os-builds-26200-8246-and-26100-8246-22f90ae5-9f26-40ac-9134-6a586a71163b) (OS Builds 26200.8246 and 26100.8246).
+
+In the known issues of this update, Microsoft notes that **devices deployed with an unrecommended BitLocker Group Policy configuration might be required to enter their BitLocker recovery key**. The same update also addresses an issue where devices might enter BitLocker Recovery after the Secure Boot updates themselves.
+
+This makes the confirmation of escrowed BitLocker recovery keys in Microsoft Entra absolutely paramount — if a device is prompted for its recovery key and that key was never backed up, you are looking at data loss or a very unpleasant recovery process.
 
 **Confirming that BitLocker keys have been escrowed to Microsoft Entra ID and remediating devices that have not yet escrowed BitLocker keys.**
 
