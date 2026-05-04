@@ -6,6 +6,7 @@
 colorScheme = "ocean"
 defaultAppearance = "light"
 autoSwitchAppearance = true
+images = ["og-image.png"]
 
 # -- Global Features ----------------------------------------------------------
 enableSearch = true

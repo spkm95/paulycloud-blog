@@ -32,8 +32,6 @@ In the known issues of this update, Microsoft notes that **devices deployed with
 
 This makes the confirmation of escrowed BitLocker recovery keys in Microsoft Entra absolutely paramount — if a device is prompted for its recovery key and that key was never backed up, you are looking at data loss or a very unpleasant recovery process.
 
-**Confirming that BitLocker keys have been escrowed to Microsoft Entra ID and remediating devices that have not yet escrowed BitLocker keys.**
-
 The other week I sat down with a customer and built a script to identify which devices — those with both an Intune object and an Entra object — had escrowed BitLocker keys, and this is the result.
 
 ## The Reporting Script
