@@ -33,7 +33,7 @@ If the container has been successfully deleted, the user will be prompted to set
 
 ## The Script
 
-> 📖 [Delete-HelloContainer.ps1 — GitHub](https://github.com/spkm95/paulycloud-public/blob/main/intune/Remediations/Delete-HelloContainer.ps1)
+> 📖 [Detect-DeleteHelloContainer.ps1 — GitHub](https://github.com/spkm95/paulycloud-public/blob/main/windows/remediations/Delete%20Hello%20Container/Detect-DeleteHelloContainer.ps1)
 
 <details>
 <summary>📜 View full script</summary>
