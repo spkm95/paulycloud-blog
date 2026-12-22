@@ -13,7 +13,7 @@ tags:
   - "Microsoft Entra ID"
 ---
 
-> Originally published on [Mindcore Techblog](https://blog.mindcore.dk/2026/10/migrating-apple-enrollment-profiles-to-enrollment-time-grouping-policies/) on October 30, 2026. Reproduced here with permission.
+> Originally published on [Mindcore Techblog](https://blog.mindcore.dk/2026/10/migrating-apple-enrollment-profiles-to-enrollment-time-grouping-policies/) on October 30, 2026.
 
 ## Notes from the Field
 
