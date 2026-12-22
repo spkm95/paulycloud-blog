@@ -30,7 +30,7 @@ This site does not embed any third-party tracking scripts, ad networks, or socia
 
 ### Hosting
 
-This site is hosted on **Azure Static Web Apps**. Azure may collect basic server logs (IP address, request timestamps) as part of standard web hosting operations. These logs are managed by Microsoft and are not accessed or stored by PaulyCloud. See [Microsoft's Privacy Statement](https://privacy.microsoft.com/en-us/privacystatement) for details.
+This site is hosted on **GitHub Pages**. GitHub may process technical information, such as IP addresses and request timestamps, to provide and secure the service. See [GitHub's Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) for details.
 
 ### External Links
 

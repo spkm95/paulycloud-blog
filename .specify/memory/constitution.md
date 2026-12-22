@@ -1,7 +1,7 @@
 <!--
   Sync Impact Report
-  Version change: 0.0.0 → 1.0.0 (MAJOR — initial ratification)
-  Modified principles: N/A (initial creation)
+  Version change: 1.0.0 → 1.1.0 (MINOR — hosting migration to GitHub Pages)
+  Modified principles: N/A
   Added sections: Core Principles (6), Technology Stack, Quality Gates, Governance
   Removed sections: N/A
   Templates requiring updates:
@@ -100,11 +100,11 @@ misconfigured templates, mixed content, or exposed metadata.
 
 - **Static Site Generator**: Hugo (extended edition)
 - **Theme**: Blowfish v2 (installed as Hugo module)
-- **Hosting**: Azure Static Web Apps
+- **Hosting**: GitHub Pages
 - **Content Format**: Markdown with Hugo front matter
 - **Configuration**: TOML files in `config/_default/`
 - **Version Control**: Git (main branch)
-- **CI/CD**: GitHub Actions → Azure Static Web Apps deployment
+- **CI/CD**: GitHub Actions → GitHub Pages deployment
 - **Package Management**: Go modules for Hugo theme
 
 ## Quality Gates
@@ -136,4 +136,4 @@ web-designer, doc-review) MUST verify their work against these principles.
 - **Conflict Resolution**: When principles conflict, Privacy-First (I)
   takes precedence, followed by Security (VI), then Accessibility (II)
 
-**Version**: 1.0.0 | **Ratified**: 2026-04-25 | **Last Amended**: 2026-04-25
+**Version**: 1.1.0 | **Ratified**: 2026-04-25 | **Last Amended**: 2026-12-22
