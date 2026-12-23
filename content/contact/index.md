@@ -22,3 +22,7 @@ Have a question, feedback, or just want to connect? Feel free to reach out.
 ### GitHub
 
 🐙 [spkm95](https://github.com/spkm95)
+
+### Discord
+
+Add me on Discord: **spkm95**
