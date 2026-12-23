@@ -14,14 +14,15 @@
 }
 
 /* Give desktop content more room while keeping text line lengths readable */
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   body.max-w-7xl,
   body > .fixed > .max-w-7xl {
-    padding-inline: clamp(3rem, 6vw, 5rem);
+    max-width: 96rem;
+    padding-inline: clamp(2.5rem, 4vw, 4rem);
   }
 
   #single_header {
-    max-width: 80ch;
+    max-width: 95ch;
   }
 
   #single_header + section > .min-w-0.min-h-0.max-w-fit {
@@ -32,7 +33,7 @@
 
   #single_header + section .article-content,
   article > footer {
-    max-width: 80ch;
+    max-width: 95ch;
   }
 }
 
