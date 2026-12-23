@@ -25,4 +25,4 @@ Have a question, feedback, or just want to connect? Feel free to reach out.
 
 ### Discord
 
-Add me on Discord: **spkm95**
+{{< icon "discord" >}} [spkm95](https://discord.com/users/224954569724133377)

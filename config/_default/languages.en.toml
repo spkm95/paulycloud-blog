@@ -20,5 +20,6 @@ title = "PaulyCloud"
     links = [
       { linkedin = "https://www.linkedin.com/in/simon-pauly-kofoed-mose-258485158/" },
       { github = "https://github.com/spkm95" },
+      { discord = "https://discord.com/users/224954569724133377" },
       { email = "mailto:simon.pauly@paulycloud.com" },
     ]
