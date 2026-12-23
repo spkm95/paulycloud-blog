@@ -1,0 +1,20 @@
+{{ if .Params.series }}
+  <details class="mt-2 mb-5 overflow-hidden rounded-lg ms-0 ps-5">
+    <summary
+      class="py-1 text-lg font-semibold cursor-pointer bg-primary-200 text-neutral-800 -ms-5 ps-5 dark:bg-primary-800 dark:text-neutral-100">
+      Further Reading - {{ index .Params.series 0 }}
+    </summary>
+    {{ $seriesName := strings.ToLower (index .Params.series 0) }}
+    {{ range $post := sort (index .Site.Taxonomies.series $seriesName) "Params.series_order" }}
+      <div class="py-1 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
+        {{ if eq $post.Permalink $.Page.Permalink }}
+          {{ i18n "article.part" }} {{ $post.Params.series_order }}: {{ i18n "article.this_article" }}
+        {{ else }}
+          <a href="{{ $post.RelPermalink }}">
+            {{ i18n "article.part" }} {{ $post.Params.series_order }}: {{ $post.Params.title }}
+          </a>
+        {{ end }}
+      </div>
+    {{ end }}
+  </details>
+{{ end }}
